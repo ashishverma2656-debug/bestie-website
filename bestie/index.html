@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Bestie 💖</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+
+body{
+background:linear-gradient(135deg,#ffd1dc,#ffe4ec,#ffd6e7);
+min-height:100vh;
+text-align:center;
+color:#d63384;
+overflow-x:hidden;
+}
+
+/* glowing heading */
+
+h1{
+font-size:3em;
+color:#c2185b;
+text-shadow:0 0 10px #ff8ab3,0 0 20px #ff8ab3;
+}
+
+h2,h3{
+color:#c2185b;
+}
+
+/* hero */
+
+.hero{
+padding:70px 20px;
+animation:fade 2s;
+}
+
+.hero p{
+font-size:1.2em;
+margin-top:10px;
+}
+
+/* cards */
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+padding:40px;
+}
+
+.card{
+width:260px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,0.4);
+backdrop-filter:blur(10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+}
+
+/* message */
+
+.message{
+font-size:1.5em;
+margin-top:20px;
+font-weight:bold;
+color:#c2185b;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 7s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* sparkle cursor */
+
+.sparkle{
+position:fixed;
+pointer-events:none;
+font-size:14px;
+animation:spark 0.8s linear forwards;
+}
+
+@keyframes spark{
+0%{opacity:1; transform:scale(1);}
+100%{opacity:0; transform:scale(2);}
+}
+
+/* game */
+
+.game{
+margin-top:60px;
+padding:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,80px);
+gap:15px;
+justify-content:center;
+margin-top:20px;
+}
+
+.tile{
+width:80px;
+height:80px;
+background:white;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.tile:hover{
+transform:scale(1.1);
+background:#ffe4ec;
+}
+
+.score{
+margin-top:20px;
+font-size:20px;
+}
+
+/* animation */
+
+@keyframes fade{
+from{opacity:0;transform:translateY(-30px);}
+to{opacity:1;}
+}
+
+footer{
+margin-top:60px;
+padding:20px;
+}
+.teddy{
+position:fixed;
+pointer-events:none;
+font-size:24px;
+animation:teddyPop 1s linear forwards;
+}
+
+@keyframes teddyPop{
+0%{
+opacity:1;
+transform:scale(1) rotate(0deg);
+}
+100%{
+opacity:0;
+transform:scale(2) rotate(20deg);
+}
+}
+.teddy-walk{
+position:fixed;
+bottom:20px;
+left:-100px;
+font-size:50px;
+animation:teddyWalk 12s linear infinite;
+}
+
+@keyframes teddyWalk{
+0%{
+left:-100px;
+transform:scaleX(1);
+}
+
+50%{
+left:90%;
+transform:scaleX(1);
+}
+
+51%{
+transform:scaleX(-1);
+}
+
+100%{
+left:-100px;
+transform:scaleX(-1);
+}
+}
+
+</style>
+</head>
+
+<body>
+    <div class="teddy-walk">🧸</div>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<div class="hero">
+<h1>For My Amazing Bestie 💖</h1>
+<p>A tiny website made just for you</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>🌸 Sweet Soul</h3>
+<p>You are one of the kindest and most beautiful souls I know.</p>
+</div>
+
+<div class="card">
+<h3>✨ Bright Smile</h3>
+<p>Your smile can make any bad day feel better.</p>
+</div>
+
+<div class="card">
+<h3>💫 Strong Girl</h3>
+<p>You are stronger than you think and braver than you believe.</p>
+</div>
+
+<div class="card">
+<h3>🫶 Best Friend</h3>
+<p>Thank you for always being there and making life happier.</p>
+</div>
+
+</div>
+
+<div class="message">
+I'm with you, don't worry my golu 💗
+</div>
+
+<div class="game">
+
+<h2>🎮 Game: Find the Real Heart</h2>
+<p>Click the tiles and find the hidden heart!</p>
+
+<div class="grid" id="grid"></div>
+
+<div class="score">
+Score: <span id="score">0</span>
+</div>
+
+</div>
+
+<footer>
+Made with lots of love for my bestie 💞
+</footer>
+
+<script>
+
+/* floating hearts */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(18+Math.random()*20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+},400);
+
+
+/* sparkle cursor */
+
+document.addEventListener("mousemove",e=>{
+let sparkle=document.createElement("div");
+sparkle.className="sparkle";
+sparkle.innerHTML="✨";
+
+sparkle.style.left=e.pageX+"px";
+sparkle.style.top=e.pageY+"px";
+
+document.body.appendChild(sparkle);
+
+setTimeout(()=>sparkle.remove(),800);
+
+});
+
+
+/* game */
+
+let grid=document.getElementById("grid");
+let score=0;
+let heartIndex;
+
+function startGame(){
+
+grid.innerHTML="";
+heartIndex=Math.floor(Math.random()*16);
+
+for(let i=0;i<16;i++){
+
+let tile=document.createElement("div");
+tile.className="tile";
+tile.innerHTML="❔";
+
+tile.onclick=function(){
+
+if(i===heartIndex){
+tile.innerHTML="💖";
+score++;
+alert("You found it! 💖");
+}
+else{
+tile.innerHTML="💔";
+}
+
+document.getElementById("score").innerText=score;
+
+setTimeout(startGame,800);
+
+};
+
+grid.appendChild(tile);
+
+}
+
+}
+
+startGame();
+
+</script>
+
+</body>
+</html>
